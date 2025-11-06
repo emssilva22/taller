@@ -1,0 +1,32 @@
+name: CI - Erick
+
+
+on:
+  push:
+    branches:
+      - erick
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ Descargar el código del repositorio
+      - name: Checkout del repositorio
+        uses: actions/checkout@v3
+
+      # 2️⃣ Configurar Node.js (puedes cambiar la versión si usas otra tecnología)
+      - name: Configurar Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      # 3️⃣ Instalar dependencias (si tienes package.json)
+      - name: Instalar dependencias
+        run: |
+          echo "Instalando dependencias..."
+          npm install || echo "No hay dependencias que instalar"
+
+      # 4️⃣ Ejecutar un script o prueba
+      - name: Ejecutar pruebas o build
+        run: echo "Hola, soy Erick y mi flujo CI/CD está funcionando 🚀"
